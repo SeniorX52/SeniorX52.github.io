@@ -122,7 +122,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Selected work</div>
-      <h2>Eleven projects, <em>measured</em> not described.</h2>
+      <h2>Twelve projects, <em>measured</em> not described.</h2>
       <p>Numbers and figures come from each project's own repository, logs or outputs.</p>
     </div>
 
@@ -370,7 +370,30 @@
         </div>
       </article>
 
-      <article id="zmanim" class="card proj reveal">
+      <article id="pcb-controller" class="card proj reveal">
+        <div class="proj-media">
+          <div class="grid-2">
+            <div class="cell wide" style="--ar:1.257"><img src="assets/media/pcb_ctrl_iso.webp?v=7f4d1042" alt="3D render of the four-layer controller board: ESP32-S3 module, STM32 microcontroller, two buck converters and wire-to-board connectors" loading="lazy"><span class="caption">3D render of the routed board · 120 × 90 mm, 4 layers</span></div>
+            <div class="cell wide" style="--ar:1.283"><img src="assets/media/pcb_ctrl_top.webp?v=205c660e" alt="Top view of the board: power stage across the top, Wi-Fi antenna on the bottom edge" loading="lazy"><span class="caption">top view · power stage along the top edge, antenna keep-out on the bottom edge</span></div>
+          </div>
+        </div>
+        <div class="proj-body">
+          <div class="proj-top"><span class="chip grad">Client contract</span><span class="chip">PCB design</span><span class="chip">KiCad</span><span class="chip">4-layer</span></div>
+          <h3>Dual-MCU controller PCB: from schematic to fab-ready in KiCad</h3>
+          <div class="sub">ESP32-S3 + STM32 · 24 V input · Altium schematic re-captured in KiCad 10 · ready for JLCPCB assembly</div>
+          <p>The client had a finished schematic for a dual-processor controller (an ESP32-S3 Wi-Fi module next to an STM32 Cortex-M7, fed from 24 V through on-board switching regulators) and needed a board that could actually be ordered. I re-captured it in <strong>KiCad 10</strong>, reviewed every IC pin by pin against the manufacturer symbols before any layout, and mapped each component to an <strong>LCSC part number</strong> so the board can be assembled at JLCPCB without substitutions.</p>
+          <p>The layout follows standard practice: a <strong>signal / ground / power / signal stackup</strong> with a solid ground plane, both buck converters hand-routed for the smallest switching loop, the Wi-Fi antenna on the board edge with its copper keep-out, decoupling oriented to each supply pin, an isolated analog-ground island and a stitching via on every ground pad. Signals were autorouted around the locked power copper. The flow is scripted in Python, so schematic, board and fabrication files all regenerate from one design file.</p>
+          <div class="stat-row">
+            <div class="stat"><div class="v g">0</div><div class="k">DRC and ERC errors · schematic and board in sync</div></div>
+            <div class="stat"><div class="v g">100%</div><div class="k">of connections routed on 4 layers</div></div>
+            <div class="stat"><div class="v g">158</div><div class="k">components, each mapped to an LCSC part</div></div>
+          </div>
+          <div class="tags"><span class="tag">KiCad 10</span><span class="tag">Altium → KiCad</span><span class="tag">4-layer stackup</span><span class="tag">Buck converter layout</span><span class="tag">RF keep-out</span><span class="tag">Freerouting</span><span class="tag">Gerber · BOM · CPL</span><span class="tag">Python</span></div>
+          <p class="note">Client project under NDA. Images are 3D renders of the routed board.</p>
+        </div>
+      </article>
+
+      <article id="zmanim" class="card proj flip reveal">
         <div class="proj-media">
           <div class="grid-3">
             <div class="cell cover" style="--ar:.9"><img src="assets/media/clock_01.jpg?v=bef305cd" alt="The ESP32-S3 touch alarm clock running the firmware" loading="lazy"><span class="caption">the device, running the firmware</span></div>
@@ -393,7 +416,7 @@
         </div>
       </article>
 
-      <article id="yolo" class="card proj flip reveal">
+      <article id="yolo" class="card proj reveal">
         <div class="proj-media">
           <div class="grid-2">
             <div class="cell wide light" style="--ar:2"><img src="assets/media/yolo_results.jpg?v=ec018cfb" alt="Training and validation curves" loading="lazy"><span class="caption">training &amp; validation curves</span></div>
@@ -785,7 +808,7 @@
   if (reduce) $$('.tools .tool').forEach(t => t.classList.add('settled')); else $$('.tools .tool').forEach(t => tio.observe(t));
 
   const short = [['PR-TCN', 'Thesis · PR-TCN'], ['Vision-guided', 'Ball balancing'], ['DroneX52', 'Quadcopter'], ['dish-to-glb', 'dish-to-glb'], ['RTK GNSS', 'RTK rover'], ['EKF sensor', 'EKF fusion'],
-                 ['Multi-drone', 'Drone swarm'], ['Autonomous navigation', 'Unitree Go1'], ['UV-C', 'UV-C robot'], ['Custom-trained', 'YOLOv8 detector'], ['Zmanim', 'Zmanim clock']];
+                 ['Multi-drone', 'Drone swarm'], ['Autonomous navigation', 'Unitree Go1'], ['UV-C', 'UV-C robot'], ['Custom-trained', 'YOLOv8 detector'], ['Zmanim', 'Zmanim clock'], ['Dual-MCU', 'Controller PCB']];
   const projects = $$('#work article.proj').map((a, i) => { a.id = a.id || ('project-' + (i + 1)); const h = a.querySelector('h3').textContent.trim();
     const m = short.find(s => h.startsWith(s[0])); return { el: a, id: a.id, label: m ? m[1] : h.slice(0, 18) }; });
   const TINT = {
