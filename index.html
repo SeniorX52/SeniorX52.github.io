@@ -122,7 +122,7 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="kicker">Selected work</div>
-      <h2>Twelve projects, <em>measured</em> not described.</h2>
+      <h2>Thirteen projects, <em>measured</em> not described.</h2>
       <p>Numbers and figures come from each project's own repository, logs or outputs.</p>
     </div>
 
@@ -153,6 +153,38 @@
           </div>
           <div class="tags"><span class="tag">Temporal conv nets</span><span class="tag">Gazebo</span><span class="tag">ROS</span><span class="tag">Bayesian HPO</span><span class="tag">Embedded inference</span></div>
           <p class="note">Supervised by Pascal Goldschmid, examined by Jun.-Prof. Dr.-Ing. Aamir Ahmad. Builds on <a href="https://arxiv.org/abs/2511.19135" target="_blank" rel="noopener">arXiv:2511.19135</a>. Airship photos: Flight Robotics and Perception Group (iFR, University of Stuttgart) / Perceiving Systems (MPI-IS), from <a href="https://www.youtube.com/watch?v=ihS0_VRD_kk" target="_blank" rel="noopener">Perception-driven Formation Control of Airships</a> (Price, Black, Ahmad) and the <a href="https://github.com/robot-perception-group/Airship-MPC" target="_blank" rel="noopener">Airship-MPC</a> repository. The 1.0 is the top grade on the German scale (A).</p>
+        </div>
+      </article>
+
+      <article id="athir" class="card proj full reveal">
+        <div class="proj-media">
+          <div class="grid-3">
+            <div class="cell" style="--ar:4/5"><img src="assets/media/athir_render.webp?v=94caf985" alt="The ATHIR quadrotor, three-quarter view: dark canopy with the Arabic name أثير, camera pod, GPS mast, white front arms and printed landing legs" loading="lazy"><span class="caption">render of the SolidWorks model</span></div>
+            <div class="cell" style="--ar:4/5"><img src="assets/media/athir_camera.webp?v=4f628528" alt="Close-up of the printed camera pod, with the GPS mast behind it" loading="lazy"><span class="caption">camera pod · tilts up to 40°</span></div>
+            <div class="cell" style="--ar:4/5"><a class="zoom" href="assets/media/athir_exploded.webp?v=c1750221" data-cap="ATHIR, exploded view: every part labelled, from the camera pod down to the battery and the light ring"><img src="assets/media/athir_exploded.webp?v=c1750221" alt="Labelled exploded view of ATHIR: camera pod, canopy, Raspberry Pi 4 and 4G stick, STM32H743 flight controller, 4-in-1 ESC, F450 frame, motors and propellers, printed legs, battery and LED ring" loading="lazy"></a><span class="caption">exploded view · 293 parts · click to enlarge</span></div>
+          </div>
+        </div>
+        <div class="pipe-body">
+          <div class="proj-top"><span class="chip grad">Course project · GUC</span><span class="chip">Nonlinear control</span><span class="chip">ArduPilot</span><span class="chip">SolidWorks</span></div>
+          <h3>ATHIR: a quadrotor designed around nonlinear control and a 4G link</h3>
+          <div class="sub">Advanced Mechatronics Engineering · German University in Cairo · 2026 · team of two</div>
+          <div class="cols">
+            <div>
+              <p>A quadrotor designed end to end around its controllers: the airframe and every printed part in SolidWorks (293 parts, over 700 neighbouring pairs checked for clashes), the power and wiring plan, and the software on board. The control laws are written in C and compiled <strong>into ArduPilot's firmware for an STM32H743 flight controller, at 400 Hz</strong>. The same C code also runs inside a Simulink model and in ArduPilot's software-in-the-loop simulator, so each law is tested as exactly the code the flight controller runs.</p>
+              <p>Four attitude laws can be switched with one parameter: <strong>feedback linearization, sliding mode, an adaptive geometric law and ArduPilot's standard PID</strong>. A tilted drone loses lift; our law works out the missing lift from the model and adds it back in the same step, so in a simulated 30° roll it loses 10 mm of height where the PID loses 153 mm. Sliding mode adds a term that pushes back against what the model does not know.</p>
+              <p>There is no RC radio. A Raspberry Pi 4 runs a <strong>five-thread C program that links the flight controller to the ground over 4G LTE</strong> (Wi-Fi when it is in range, 4G as the fallback) and serves a browser ground station with the camera feed, status lights and flight logs. My part: the vehicle design, the electronics, the onboard software and bringing the control laws into the firmware.</p>
+            </div>
+            <div>
+              <div class="cell wide" style="--ar:2000/1413"><a class="zoom" href="assets/media/athir_control.webp?v=bbff9f53" data-cap="One simulated 30° roll, frozen at four moments of its first 1.2 s: our law (blue) holds its height, the PID (orange) sinks · Simulink"><img src="assets/media/athir_control.webp?v=bbff9f53" alt="One simulated 30-degree roll shown at four moments: the drone under our law holds its height while the PID trace sinks, with the results 10 mm, 0.08°, 2.3° and four control laws" loading="lazy"></a><span class="caption">simulated 30° roll · our law vs PID · click to enlarge</span></div>
+              <div class="stat-row">
+                <div class="stat"><div class="v g">10 mm</div><div class="k">height lost in a 30° roll · PID 153 mm</div></div>
+                <div class="stat"><div class="v g">0.08°</div><div class="k">unwanted pitch while rolling and turning · PID 3.8°</div></div>
+                <div class="stat"><div class="v g">2.3°</div><div class="k">lean under a constant roll moment with sliding mode · 6.1° without</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tags"><span class="tag">C</span><span class="tag">ArduPilot custom controller</span><span class="tag">Simulink · Stateflow</span><span class="tag">ArduPilot SITL</span><span class="tag">MAVLink</span><span class="tag">Raspberry Pi 4</span><span class="tag">4G LTE</span><span class="tag">SolidWorks</span><span class="tag">3D printing</span><span class="tag">Blender Cycles</span></div>
+          <p class="note">All control results are from simulation in Simulink. Images are Blender Cycles renders of the SolidWorks model.</p>
         </div>
       </article>
 
@@ -808,7 +840,7 @@
   if (reduce) $$('.tools .tool').forEach(t => t.classList.add('settled')); else $$('.tools .tool').forEach(t => tio.observe(t));
 
   const short = [['PR-TCN', 'Thesis · PR-TCN'], ['Vision-guided', 'Ball balancing'], ['DroneX52', 'Quadcopter'], ['dish-to-glb', 'dish-to-glb'], ['RTK GNSS', 'RTK rover'], ['EKF sensor', 'EKF fusion'],
-                 ['Multi-drone', 'Drone swarm'], ['Autonomous navigation', 'Unitree Go1'], ['UV-C', 'UV-C robot'], ['Custom-trained', 'YOLOv8 detector'], ['Zmanim', 'Zmanim clock'], ['Dual-MCU', 'Controller PCB']];
+                 ['Multi-drone', 'Drone swarm'], ['Autonomous navigation', 'Unitree Go1'], ['UV-C', 'UV-C robot'], ['Custom-trained', 'YOLOv8 detector'], ['Zmanim', 'Zmanim clock'], ['Dual-MCU', 'Controller PCB'], ['ATHIR', 'ATHIR quadrotor']];
   const projects = $$('#work article.proj').map((a, i) => { a.id = a.id || ('project-' + (i + 1)); const h = a.querySelector('h3').textContent.trim();
     const m = short.find(s => h.startsWith(s[0])); return { el: a, id: a.id, label: m ? m[1] : h.slice(0, 18) }; });
   const TINT = {
