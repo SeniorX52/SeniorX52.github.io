@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=ecd21911">
+<link rel="stylesheet" href="assets/style.css?v=b2613fbf">
 <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.3.1/model-viewer.min.js"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
@@ -158,10 +158,12 @@
 
       <article id="athir" class="card proj full reveal">
         <div class="proj-media">
-          <div class="grid-3">
-            <div class="cell" style="--ar:9/16"><img src="assets/media/athir_render.webp?v=35f2f013" alt="The ATHIR quadrotor, three-quarter view: dark canopy with the Arabic name أثير, camera pod, GPS mast, white front arms and printed landing legs" loading="lazy"><span class="caption">render of the SolidWorks model</span></div>
-            <div class="cell" style="--ar:9/16"><img src="assets/media/athir_camera.webp?v=472f30c7" alt="Close-up of the printed camera pod, with the GPS mast behind it" loading="lazy"><span class="caption">camera pod · tilts up to 40°</span></div>
-            <div class="cell" style="--ar:9/16"><video src="assets/media/athir_explode.mp4?v=dc9b0659" poster="assets/media/athir_explode.jpg?v=ec37a64b" autoplay muted loop playsinline></video><span class="caption">exploded view · 293 parts</span></div>
+          <div class="single">
+            <div class="cell film" style="aspect-ratio:16/9">
+              <video src="assets/media/athir_film.mp4?v=72923a56" poster="assets/media/athir_film.jpg?v=6b46dce7" preload="none" playsinline aria-label="ATHIR launch film: a 59-second 3D animation of the design, with sound"></video>
+              <button class="film-play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>Play the film <small>0:59</small></button>
+              <span class="caption">launch film · 3D animation of the design</span>
+            </div>
           </div>
         </div>
         <div class="pipe-body">
@@ -182,7 +184,7 @@
             </div>
           </div>
           <div class="tags"><span class="tag">C</span><span class="tag">ArduPilot</span><span class="tag">Simulink</span><span class="tag">Raspberry Pi 4</span><span class="tag">4G LTE</span><span class="tag">SolidWorks</span><span class="tag">Blender</span></div>
-          <p class="note">Results from simulation in Simulink; images are renders of the SolidWorks model. <a class="zoom" href="assets/media/athir_exploded.webp?v=c1750221" data-cap="ATHIR, exploded view: every part labelled, from the camera pod down to the battery and the light ring" style="display:inline">Labelled exploded view ↗</a></p>
+          <p class="note">Control results are from simulation in Simulink. The film is a 3D animation of the design, made in Blender. <a class="zoom" href="assets/media/athir_exploded.webp?v=c1750221" data-cap="ATHIR, exploded view: every part labelled, from the camera pod down to the battery and the light ring" style="display:inline">Labelled exploded view ↗</a></p>
         </div>
       </article>
 
@@ -809,9 +811,13 @@
   addEventListener('scroll', () => { if (!ticking) { requestAnimationFrame(onScroll); ticking = true; } }, { passive: true });
 
   const vio = new IntersectionObserver(entries => {
-    entries.forEach(en => { const v = en.target; en.isIntersecting ? v.play().catch(() => {}) : v.pause(); });
+    entries.forEach(en => { const v = en.target; if (!en.isIntersecting) v.pause(); else if (v.autoplay) v.play().catch(() => {}); });
   }, { threshold: 0.15 });
   $$('video').forEach(v => vio.observe(v));
+  $$('.cell.film').forEach(cell => {
+    const v = cell.querySelector('video');
+    cell.addEventListener('click', () => { if (cell.classList.contains('playing')) return; cell.classList.add('playing'); v.controls = true; v.play().catch(() => {}); });
+  });
 
   $$('.proj .cell:not(.rtkviz) > img').forEach(img => {
     const a = document.createElement('a'); a.className = 'zoom'; a.href = img.getAttribute('src');
